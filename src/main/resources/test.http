@@ -1,0 +1,60 @@
+### Criar usuário
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{
+  "user_name": "Leo",
+  "user_email": "leo@gmail.cofffm"
+}
+
+### Buscar por ID
+GET http://localhost:8080/users/c4fa2444-758d-49b9-862c-63c5523647e8
+
+### Buscar todos os usuários
+GET http://localhost:8080/users
+
+### Deletar usuário
+DELETE http://localhost:8080/users/3e230fd9-f448-4ae2-8d56-86865a3f54cf
+
+### Alterar usuário
+PUT http://localhost:8080/users/71e12d8b-ca51-4e30-a25a-1836a099fe2e
+Content-Type: application/json
+
+{
+  "user_name": "JoãoNovo",
+  "user_email": "JoãoNovo@gmail.com"
+}
+
+
+### Criar musica
+POST http://localhost:8080/music
+Content-Type: application/json
+
+{
+  "music_name": "Bohemian Rhapsody",
+  "music_album": "A Night at the Opera",
+  "music_author": "Queen",
+  "music_type": "Rock",
+  "music_year": "1975"
+}
+
+### Buscar por ID
+GET http://localhost:8080/music/1fbc1160-1bb8-44f2-8420-ebbc07d0f6a6
+
+### Buscar todos as musicas
+GET http://localhost:8080/music
+
+### Deletar musica
+DELETE http://localhost:8080/music/3e230fd9-f448-4ae2-8d56-86865a3f54cf
+
+### Alterar musica
+PUT http://localhost:8080/music/1fbc1160-1bb8-44f2-8420-ebbc07d0f6a6
+Content-Type: application/json
+
+{
+  "music_name": "Bohemian Rhapsody (Remastered)",
+  "music_album": "A Night at the Opera (Deluxe)",
+  "music_author": "Queen",
+  "music_type": "Rock Progressivo",
+  "music_year": "2011"
+}
