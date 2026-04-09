@@ -1,5 +1,7 @@
 package com.project.userTest.User;
 
+import com.project.userTest.Exceptions.DuplicateResourceException;
+import com.project.userTest.Exceptions.ResourceNotFoundException;
 import com.project.userTest.User.dto.UserMapper;
 import com.project.userTest.User.dto.UserRequest;
 import com.project.userTest.User.dto.UserResponse;
@@ -20,6 +22,11 @@ public class UserService {
 
     // CREATE USER
     public UserResponse createUser(UserRequest dto) {
+
+        if (userRepository.existsByUser_email(dto.getUser_email())) {
+            throw new DuplicateResourceException("Usuário ja existe com o email: ", dto.getUser_email());
+        }
+
         User user = UserMapper.toEntity(dto);
         User savedUser = userRepository.save(user);
         return UserMapper.toResponse(savedUser);
@@ -28,7 +35,7 @@ public class UserService {
     // GET USER BY ID
     public UserResponse getUserById(UUID id) {
         User user = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado com ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado com ID: " + id));
         return UserMapper.toResponse(user);
     }
 
@@ -43,7 +50,7 @@ public class UserService {
     // DELETE USER
     public void deleteById(UUID id) {
         if (!userRepository.existsById(id)) {
-            throw new RuntimeException("Usuário não encontrado com ID: " + id);
+            throw new ResourceNotFoundException("Usuário não encontrado com ID: " + id);
         }
         userRepository.deleteById(id);
     }
@@ -51,7 +58,7 @@ public class UserService {
     public UserResponse updateUserById(UUID id, UserRequest dto) {
         // Busca o usuário existente
         User existingUser = userRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado com ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado com ID: " + id));
 
         // Atualiza apenas os campos permitidos
         existingUser.setUser_name(dto.getUser_name());

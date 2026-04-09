@@ -1,5 +1,6 @@
 package com.project.userTest.Music;
 
+import com.project.userTest.User.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -7,6 +8,8 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -28,6 +31,12 @@ public class Music {
     private LocalDateTime creationAc;
     private LocalDateTime updateAc;
 
+    @ManyToMany(mappedBy = "favoriteMusics")
+    private List<User> usersWhoFavorited = new ArrayList<>();
 
+    // Método para saber quantos favoritos
+    public int getFavoriteCount() {
+        return usersWhoFavorited.size();
+    }
 
 }

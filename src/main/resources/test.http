@@ -8,16 +8,16 @@ Content-Type: application/json
 }
 
 ### Buscar por ID
-GET http://localhost:8080/users/c4fa2444-758d-49b9-862c-63c5523647e8
+GET http://localhost:8080/users/68bd62d2-e7ce-4d6f-a0a5-974b0faa8637
 
 ### Buscar todos os usuários
 GET http://localhost:8080/users
 
 ### Deletar usuário
-DELETE http://localhost:8080/users/3e230fd9-f448-4ae2-8d56-86865a3f54cf
+DELETE http://localhost:8080/users/176e3b89-c01d-415f-9acd-bbc9e4db1e9f
 
 ### Alterar usuário
-PUT http://localhost:8080/users/71e12d8b-ca51-4e30-a25a-1836a099fe2e
+PUT http://localhost:8080/users/da4f691a-d638-4666-bfed-eff4d32cbc3d
 Content-Type: application/json
 
 {
@@ -39,16 +39,16 @@ Content-Type: application/json
 }
 
 ### Buscar por ID
-GET http://localhost:8080/music/1fbc1160-1bb8-44f2-8420-ebbc07d0f6a6
+GET http://localhost:8080/music/6a2c9ada-f866-4c06-925b-7623f0fce047
 
 ### Buscar todos as musicas
 GET http://localhost:8080/music
 
 ### Deletar musica
-DELETE http://localhost:8080/music/3e230fd9-f448-4ae2-8d56-86865a3f54cf
+DELETE http://localhost:8080/music/6a2c9ada-f866-4c06-925b-7623f0fce047
 
 ### Alterar musica
-PUT http://localhost:8080/music/1fbc1160-1bb8-44f2-8420-ebbc07d0f6a6
+PUT http://localhost:8080/music/6a2c9ada-f866-4c06-925b-7623f0fce047
 Content-Type: application/json
 
 {
@@ -58,3 +58,30 @@ Content-Type: application/json
   "music_type": "Rock Progressivo",
   "music_year": "2011"
 }
+
+
+
+
+### Criar musica favorita
+POST http://localhost:8080/favorites/add
+Content-Type: application/json
+
+{
+  "userId": "68bd62d2-e7ce-4d6f-a0a5-974b0faa8637",
+  "musicId": "48bb7cc7-7443-4a11-a992-6a447f4e286d"
+}
+
+### Deletar a musica como favorita
+POST http://localhost:8080/favorites/remove
+Content-Type: application/json
+
+{
+  "userId": "68bd62d2-e7ce-4d6f-a0a5-974b0faa8637",
+  "musicId": "48bb7cc7-7443-4a11-a992-6a447f4e286d"
+}
+
+### Pegar musica favorita do user
+GET http://localhost:8080/favorites/user/68bd62d2-e7ce-4d6f-a0a5-974b0faa8637
+
+### Pegar musica mais vezes escolhida como favorita
+GET http://localhost:8080/favorites/most-favorited

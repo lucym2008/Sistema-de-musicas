@@ -1,12 +1,10 @@
 package com.project.userTest.Music.dto;
 
 import com.project.userTest.Music.Music;
-
 import java.time.LocalDateTime;
 
 public class MusicMapper {
 
-    // Request → Entity
     public static Music toEntity(MusicRequest dto) {
         Music music = new Music();
         music.setMusic_name(dto.getMusic_name());
@@ -19,7 +17,6 @@ public class MusicMapper {
         return music;
     }
 
-    // Entity → Response
     public static MusicResponse toResponse(Music music) {
         return MusicResponse.builder()
                 .music_id(music.getMusic_id())
@@ -30,6 +27,7 @@ public class MusicMapper {
                 .music_year(music.getMusic_year())
                 .creationAc(music.getCreationAc())
                 .updateAc(music.getUpdateAc())
+                // ⚠️ NÃO TEM .usersWhoFavorited() AQUI!
                 .build();
     }
 }

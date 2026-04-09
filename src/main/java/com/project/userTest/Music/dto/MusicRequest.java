@@ -1,8 +1,12 @@
 package com.project.userTest.Music.dto;
 
+import com.project.userTest.User.dto.UserRequest;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Getter
 @Setter
@@ -22,4 +26,6 @@ public class MusicRequest {
 
     @NotBlank(message = "Ano é obrigatório")
     private String music_year;
+
+    private List<UserRequest> usersWhoFavorited = new ArrayList<>();  // ← MUDEI para UserRequest
 }

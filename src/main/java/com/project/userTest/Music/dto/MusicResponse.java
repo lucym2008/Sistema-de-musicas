@@ -2,7 +2,6 @@ package com.project.userTest.Music.dto;
 
 import lombok.Builder;
 import lombok.Getter;
-
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -18,4 +17,5 @@ public class MusicResponse {
     private String music_year;
     private LocalDateTime creationAc;
     private LocalDateTime updateAc;
+    // SEM usersWhoFavorited!
 }

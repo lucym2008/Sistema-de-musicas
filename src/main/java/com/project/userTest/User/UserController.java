@@ -46,4 +46,7 @@ public class UserController {
         UserResponse updatedUser = userService.updateUserById(UUID.fromString(id), request);
         return ResponseEntity.ok(updatedUser); // ← Aqui está o que faltava!
     }
+
+    ////@PostMapping("musics/{id}")
+    //public ResponseEntity<UserResponse> addFavoriteMusic(@PathVariable String id)
 }

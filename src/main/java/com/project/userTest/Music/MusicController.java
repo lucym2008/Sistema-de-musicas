@@ -44,6 +44,6 @@ public class MusicController {
     @PutMapping("/{id}")
     public ResponseEntity<MusicResponse> updateMusic(@PathVariable String id, @RequestBody MusicRequest request) {
         MusicResponse updatedMusic = MusicService.updateMusicById(UUID.fromString(id), request);
-        return ResponseEntity.ok(updatedMusic); // ← Aqui está o que faltava!
+        return ResponseEntity.ok(updatedMusic);
     }
 }

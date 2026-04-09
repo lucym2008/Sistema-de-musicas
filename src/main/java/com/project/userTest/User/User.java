@@ -34,4 +34,17 @@ public class User {
             inverseJoinColumns = @JoinColumn(name = "music_id")
     )
     private List<Music> favoriteMusics = new ArrayList<>();
+
+    // Métodos úteis
+    public void addFavoriteMusic(Music music) {
+        if (!favoriteMusics.contains(music)) {
+            favoriteMusics.add(music);
+            music.getUsersWhoFavorited().add(this);
+        }
+    }
+
+    public void removeFavoriteMusic(Music music) {
+        favoriteMusics.remove(music);
+        music.getUsersWhoFavorited().remove(this);
+    }
 }

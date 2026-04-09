@@ -1,5 +1,7 @@
 package com.project.userTest.Music;
 
+import com.project.userTest.Exceptions.DuplicateResourceException;
+import com.project.userTest.Exceptions.ResourceNotFoundException;
 import com.project.userTest.Music.dto.MusicMapper;
 import com.project.userTest.Music.dto.MusicRequest;
 import com.project.userTest.Music.dto.MusicResponse;
@@ -19,6 +21,9 @@ public class MusicService {
 
     // CREATE Music
     public MusicResponse createMusic(MusicRequest dto) {
+        if (MusicRepository.existsByMusic_name(dto.getMusic_name())) {
+            throw new DuplicateResourceException("name music", dto.getMusic_name());
+        }
         Music Music = MusicMapper.toEntity(dto);
         Music savedMusic = MusicRepository.save(Music);
         return MusicMapper.toResponse(savedMusic);
@@ -27,7 +32,7 @@ public class MusicService {
     // GET Music BY ID
     public MusicResponse getMusicById(UUID id) {
         Music Music = MusicRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Music não encontrado com ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Music não encontrado com ID: " + id));
         return MusicMapper.toResponse(Music);
     }
 
@@ -42,7 +47,7 @@ public class MusicService {
     // DELETE Music
     public void deleteById(UUID id) {
         if (!MusicRepository.existsById(id)) {
-            throw new RuntimeException("Usuário não encontrado com ID: " + id);
+            throw new ResourceNotFoundException("Usuário não encontrado com ID: " + id);
         }
         MusicRepository.deleteById(id);
     }
@@ -50,7 +55,7 @@ public class MusicService {
     public MusicResponse updateMusicById(UUID id, MusicRequest dto) {
         // Busca o usuário existente
         Music existingMusic = MusicRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Usuário não encontrado com ID: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado com ID: " + id));
 
         // Atualiza apenas os campos permitidos
         existingMusic.setMusic_name(dto.getMusic_name());
